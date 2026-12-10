@@ -9,6 +9,9 @@ import { useApp } from '../context';
 import Avatar from '../components/Avatar';
 import Icon from '../components/Icon';
 import FadeImage from '../components/FadeImage';
+import TreeArt from '../components/TreeArt';
+import { useTree } from '../hooks/useTree';
+import { TREE_STAGES } from '../tree';
 import { getDaysTogether, getDuration } from '../data';
 import { nextOccurrence, toDateStr, oneMonthFrom } from '../calendarRecurrence';
 import { DEFAULT_QUICK_ACTIONS } from '../auth';
@@ -252,6 +255,7 @@ export default function Home() {
 
   const hasMoodData = moodChartData.some(d => d.alvinScore || d.paoiScore);
   const currentSong = playlistPool[vinylIdx % Math.max(playlistPool.length, 1)];
+  const { tree, loading: treeLoading, stage: treeStage, doneToday: treeDone } = useTree();
   const todosLeft = state.todos.filter(t => !t.completed && (t.owner === currentUser || t.owner === 'Both')).length;
 
   return (
@@ -384,6 +388,46 @@ export default function Home() {
         )}
       </div>
 
+
+      {/* Our Tree — the couple's shared tree, kept above the To Do shortcut so
+          it's the first thing you see; nudges (pink) until you've done all
+          three of today's cares. */}
+      {!treeLoading && (() => {
+        const myDone = treeDone.me.size;
+        const needsCare = !!tree && myDone < 3;
+        return (
+          <div
+            role="button" tabIndex={0}
+            onClick={() => navigate('tree')}
+            onKeyDown={e => { if (e.key === 'Enter') navigate('tree'); }}
+            className="card"
+            style={{
+              display: 'flex', alignItems: 'center', gap: 14, padding: '12px 16px', marginBottom: 16, cursor: 'pointer',
+              background: needsCare || !tree ? 'var(--pink-glow)' : undefined, border: needsCare || !tree ? '1px solid var(--sakura)' : undefined,
+            }}
+          >
+            <div style={{ width: 72, flexShrink: 0 }}><TreeArt stage={tree ? treeStage : 0} maxWidth={72} /></div>
+            <div style={{ flex: 1, minWidth: 0 }}>
+              {tree ? (
+                <>
+                  <p style={{ fontSize: 15, fontWeight: 700, color: 'var(--ink)' }}>{tree.name} · {TREE_STAGES[treeStage].name}</p>
+                  <p style={{ fontSize: 12, color: 'var(--ink-2)' }}>
+                    {myDone === 3 ? 'You cared for it today 💚' : `Your care today: ${myDone}/3 — tap to water it`}
+                    {partnerName && ` · ${partnerName} ${treeDone.partner.size}/3`}
+                  </p>
+                </>
+              ) : (
+                <>
+                  <p style={{ fontSize: 15, fontWeight: 700, color: 'var(--ink)' }}>Plant a tree together 🌱</p>
+                  <p style={{ fontSize: 12, color: 'var(--ink-2)' }}>Look after it every day and watch it grow</p>
+                </>
+              )}
+            </div>
+            {needsCare && <span style={{ minWidth: 24, height: 24, padding: '0 7px', borderRadius: 99, background: 'var(--badge-bg)', color: 'white', fontSize: 13, fontWeight: 700, display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>{3 - myDone}</span>}
+            <Icon emoji="→" size={18} style={{ color: 'var(--sakura-deep)', flexShrink: 0 }} />
+          </div>
+        );
+      })()}
 
       {/* To Do shortcut — prominent on purpose (per-user request), unlike the
           small Couple Stats tiles below, since this is meant to nag a little

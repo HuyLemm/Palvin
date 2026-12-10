@@ -32,6 +32,7 @@ import type { FavCategory, FavCategoryItem, FavPlace, PlaylistItem, WishItem, St
 // imports of the same module (one here, one there) risked Vite bundling
 // the same code twice instead of sharing one async chunk.
 const FutureUs = lazy(() => import('./FutureUs'));
+const OurTree = lazy(() => import('./OurTree'));
 const OurStory = lazy(() => import('./OurStory'));
 const DailyHistory = lazy(() => import('./DailyHistory'));
 const Calendar = lazy(() => import('./Calendar'));
@@ -74,7 +75,7 @@ function SubScreenLoadingFallback() {
   );
 }
 
-type SubScreen = 'main' | 'story' | 'favorites' | 'future' | 'calendar' | 'trips' | 'capsule' | 'playlist' | 'collage' | 'wishjar' | 'dateidea' | 'gratitude' | 'permit' | 'quotes' | 'places' | 'todos' | 'questions';
+type SubScreen = 'main' | 'story' | 'favorites' | 'future' | 'calendar' | 'trips' | 'capsule' | 'playlist' | 'collage' | 'wishjar' | 'dateidea' | 'gratitude' | 'permit' | 'quotes' | 'places' | 'todos' | 'questions' | 'tree';
 
 // Remembers which sub-screen was showing when the user drilled into a
 // separate top-level screen (e.g. a memory's detail page) from within Us —
@@ -130,6 +131,7 @@ export default function Us() {
     if (screen === 'places') return 'places';
     if (screen === 'capsule') return 'capsule';
     if (screen === 'todos') return 'todos';
+    if (screen === 'tree') return 'tree';
     if (screen === 'favorites') return 'favorites';
     if (screen === 'daily-history') return 'questions';
     if (screen === 'us' && lastNavWasPop) return lastUsSub;
@@ -163,6 +165,7 @@ export default function Us() {
     if (screen === 'places') setSub('places');
     if (screen === 'capsule') setSub('capsule');
     if (screen === 'todos') setSub('todos');
+    if (screen === 'tree') setSub('tree');
     if (screen === 'favorites') setSub('favorites');
     if (screen === 'daily-history') setSub('questions');
   }, [screen, selectedId]);
@@ -222,6 +225,7 @@ export default function Us() {
   else if (sub === 'places')   content = <OurPlacesScreen onBack={() => setSub('main')} />;
   else if (sub === 'todos')    content = <TodoScreen onBack={() => setSub('main')} />;
   else if (sub === 'questions') content = <DailyHistory onBack={() => setSub('main')} />;
+  else if (sub === 'tree')     content = <OurTree onBack={() => setSub('main')} />;
   else if (sub === 'story')    content = <OurStory onBack={() => setSub('main')} onOpenTrips={() => setSub('trips')} />;
   else {
 
@@ -296,6 +300,7 @@ export default function Us() {
                 const left = state.todos.filter(t => !t.completed).length;
                 return left > 0 ? `${left} ${plural(left, 'task')} left` : 'All caught up';
               })() },
+            { label: 'Our Tree', emoji: '🌳', key: 'tree' as SubScreen, sub: 'Grow a tree together, a little care every day' },
             { label: 'Gratitude Journal', emoji: '🌸', key: 'gratitude' as SubScreen, sub: `${state.gratitude.length} things you're grateful for` },
             { label: 'Our Questions', emoji: '💬', key: 'questions' as SubScreen, sub: 'Daily questions you answered together' },
             { label: 'Our Calendar', emoji: '📅', key: 'calendar' as SubScreen, sub: `${state.events.length} events` },
