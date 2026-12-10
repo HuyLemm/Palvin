@@ -14,7 +14,7 @@ import {
 export default function OurTree({ onBack }: { onBack: () => void }) {
   const { myProfile, partnerProfile, currentUser, toast } = useApp();
   const { tree, setTree, setCare, loading, load, points, stage, doneToday, today } = useTree();
-  const [newName, setNewName] = useState('Our Tree');
+  const [newName, setNewName] = useState('Our Caladium');
   const [editingName, setEditingName] = useState(false);
   const [nameDraft, setNameDraft] = useState('');
   const [busy, setBusy] = useState(false);
@@ -29,12 +29,12 @@ export default function OurTree({ onBack }: { onBack: () => void }) {
 
   const handlePlant = async () => {
     const name = newName.trim();
-    if (!name) { toast('Give your tree a name first.', '⚠️'); return; }
+    if (!name) { toast('Give your caladium a name first.', '⚠️'); return; }
     setBusy(true);
     const { error } = await plantTree(name);
     // 23505: the partner planted it at the same moment — just show theirs.
     if (error && error.code !== '23505') toast('Something went wrong', '⚠️');
-    else if (!error) toast('Tree planted 🌱', '🌱');
+    else if (!error) toast('Caladium planted 🌱', '🌱');
     await load();
     setBusy(false);
   };
@@ -53,7 +53,7 @@ export default function OurTree({ onBack }: { onBack: () => void }) {
     }
     const after = stageIndex(points + 1);
     const meta = CARE_ACTIONS.find(a => a.key === action)!;
-    if (after > before) toast(`Your tree grew into a ${TREE_STAGES[after].name.toLowerCase()}! 🌳`, '🌳');
+    if (after > before) toast(`Your caladium is now ${TREE_STAGES[after].name.toLowerCase()}! 🌿`, '🌿');
     else toast(`${meta.done} ${tree.name} ${meta.emoji}`, meta.emoji);
   };
 
@@ -81,10 +81,10 @@ export default function OurTree({ onBack }: { onBack: () => void }) {
         {Back}
         <div className="card" style={{ padding: '28px 20px', textAlign: 'center' }}>
           <TreeArt stage={0} />
-          <p style={{ fontFamily: "'Playfair Display', serif", fontSize: 23, color: 'var(--ink)', margin: '12px 0 6px' }}>Plant a tree together</p>
-          <p style={{ fontSize: 14, color: 'var(--ink-2)', marginBottom: 18 }}>You both look after it every day — water it, give it sunshine, feed it. Watch it grow into a sakura tree.</p>
-          <input className="input-field" value={newName} maxLength={40} onChange={e => setNewName(e.target.value)} placeholder="Name your tree" style={{ marginBottom: 12, textAlign: 'center' }} />
-          <button onClick={handlePlant} disabled={busy} className="btn-primary" style={{ width: '100%', padding: '13px', fontSize: 15 }}>{busy ? 'Planting…' : 'Plant the seed 🌱'}</button>
+          <p style={{ fontFamily: "'Playfair Display', serif", fontSize: 23, color: 'var(--ink)', margin: '12px 0 6px' }}>Grow a caladium together</p>
+          <p style={{ fontSize: 14, color: 'var(--ink-2)', marginBottom: 18 }}>You both look after it every day — water it, give it sunshine, feed it. Watch its heart-shaped leaves fill out and turn pink and red.</p>
+          <input className="input-field" value={newName} maxLength={40} onChange={e => setNewName(e.target.value)} placeholder="Name your caladium" style={{ marginBottom: 12, textAlign: 'center' }} />
+          <button onClick={handlePlant} disabled={busy} className="btn-primary" style={{ width: '100%', padding: '13px', fontSize: 15 }}>{busy ? 'Planting…' : 'Plant the tuber 🌱'}</button>
         </div>
       </div>
     );
@@ -105,7 +105,7 @@ export default function OurTree({ onBack }: { onBack: () => void }) {
             style={{ textAlign: 'center', maxWidth: 240 }}
           />
         ) : (
-          <button onClick={() => { setNameDraft(tree.name); setEditingName(true); }} aria-label="Rename tree" style={{ background: 'none', border: 'none', cursor: 'pointer', fontFamily: "'Playfair Display', serif", fontSize: 23, color: 'var(--ink)', display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+          <button onClick={() => { setNameDraft(tree.name); setEditingName(true); }} aria-label="Rename plant" style={{ background: 'none', border: 'none', cursor: 'pointer', fontFamily: "'Playfair Display', serif", fontSize: 23, color: 'var(--ink)', display: 'inline-flex', alignItems: 'center', gap: 8 }}>
             {tree.name} <Icon emoji="✏️" size={13} />
           </button>
         )}
@@ -121,8 +121,26 @@ export default function OurTree({ onBack }: { onBack: () => void }) {
         <p style={{ textAlign: 'center', fontSize: 13, color: 'var(--ink-2)', margin: '10px 0 14px' }}>{stageInfo.hint}</p>
         <div className="progress-bar"><div className="progress-fill" style={{ width: `${pct}%` }} /></div>
         <p style={{ fontSize: 12, color: 'var(--ink-2)', marginTop: 6, textAlign: 'center' }}>
-          {next ? `${next.min - points} more ${next.min - points === 1 ? 'care' : 'cares'} until it becomes a ${next.name.toLowerCase()}` : 'Fully grown — keep it blooming 🌸'}
+          {next ? `${next.min - points} more ${next.min - points === 1 ? 'care' : 'cares'} until it becomes a ${next.name.toLowerCase()}` : 'Fully grown — keep it glowing ✨'}
         </p>
+      </div>
+
+      {/* Every stage the caladium goes through; the ones not reached yet are
+          dimmed with the care points needed, so there's something to look
+          forward to. */}
+      <p style={{ fontSize: 12, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--ink-2)', marginBottom: 10 }}>Growth journey</p>
+      <div style={{ display: 'flex', gap: 8, overflowX: 'auto', paddingBottom: 6, marginBottom: 18 }}>
+        {TREE_STAGES.map((st, i) => {
+          const reached = i <= stage;
+          return (
+            <div key={st.name} aria-current={i === stage ? 'step' : undefined}
+              style={{ flexShrink: 0, width: 76, padding: '8px 4px 6px', borderRadius: 14, textAlign: 'center', background: i === stage ? 'var(--sakura-light)' : 'var(--white)', border: i === stage ? '2px solid var(--sakura-accent)' : '1px solid var(--border)' }}>
+              <div style={{ opacity: reached ? 1 : 0.3, filter: reached ? 'none' : 'grayscale(1)' }}><TreeArt stage={i} maxWidth={56} /></div>
+              <p style={{ fontSize: 11, fontWeight: 700, color: reached ? 'var(--ink)' : 'var(--ink-2)', marginTop: 2 }}>{st.name}</p>
+              <p style={{ fontSize: 10, color: 'var(--ink-2)' }}>{reached ? '✓' : `${st.min} pts`}</p>
+            </div>
+          );
+        })}
       </div>
 
       {/* My care buttons */}
@@ -160,7 +178,7 @@ export default function OurTree({ onBack }: { onBack: () => void }) {
             </div>
           </div>
         ))}
-        {!partnerName && <p style={{ fontSize: 12, color: 'var(--ink-2)', padding: '0 0 12px' }}>Link your partner to look after the tree together.</p>}
+        {!partnerName && <p style={{ fontSize: 12, color: 'var(--ink-2)', padding: '0 0 12px' }}>Link your partner to look after the plant together.</p>}
       </div>
 
       {bothFullyCaredToday && (

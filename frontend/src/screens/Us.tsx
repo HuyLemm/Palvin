@@ -300,7 +300,7 @@ export default function Us() {
                 const left = state.todos.filter(t => !t.completed).length;
                 return left > 0 ? `${left} ${plural(left, 'task')} left` : 'All caught up';
               })() },
-            { label: 'Our Tree', emoji: '🌳', key: 'tree' as SubScreen, sub: 'Grow a tree together, a little care every day' },
+            { label: 'Our Caladium', emoji: '🌿', key: 'tree' as SubScreen, sub: 'Grow a caladium together, a little care every day' },
             { label: 'Gratitude Journal', emoji: '🌸', key: 'gratitude' as SubScreen, sub: `${state.gratitude.length} things you're grateful for` },
             { label: 'Our Questions', emoji: '💬', key: 'questions' as SubScreen, sub: 'Daily questions you answered together' },
             { label: 'Our Calendar', emoji: '📅', key: 'calendar' as SubScreen, sub: `${state.events.length} events` },

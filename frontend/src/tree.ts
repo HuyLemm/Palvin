@@ -26,17 +26,22 @@ export function todayISO(): string {
   return new Date().toISOString().slice(0, 10);
 }
 
-// Growth stages. `min` is the total number of care points (one per care row)
-// needed to reach it. With both partners doing all three kinds of care that is
-// 6 points a day, so full bloom is roughly three weeks of looking after it.
+// Growth stages of the caladium. `min` is the total number of care points
+// (one per care row) needed to reach it. With both partners doing all three
+// kinds of care that is 6 points a day, so the last stage is about a month in.
 export const TREE_STAGES = [
-  { min: 0,   name: 'Seed',        hint: 'Just planted — give it its first drop of water.' },
-  { min: 3,   name: 'Sprout',      hint: 'A tiny green shoot has appeared.' },
-  { min: 10,  name: 'Seedling',    hint: 'Two little leaves, reaching for the light.' },
-  { min: 24,  name: 'Sapling',     hint: 'Standing up on its own now.' },
-  { min: 48,  name: 'Young tree',  hint: 'A proper trunk and a fuller crown.' },
-  { min: 84,  name: 'Big tree',    hint: 'Strong, tall, and full of leaves.' },
-  { min: 130, name: 'In bloom',    hint: 'Covered in sakura — all your care, in flower.' },
+  { min: 0,   name: 'Tuber',      hint: 'A little tuber, tucked into the soil. Give it its first drop of water.' },
+  { min: 3,   name: 'Sprout',     hint: 'A pink spear is pushing up through the soil.' },
+  { min: 8,   name: 'First leaf', hint: 'The very first heart-shaped leaf is unfurling.' },
+  { min: 15,  name: 'Two leaves', hint: 'Two little leaves, already showing a hint of colour.' },
+  { min: 25,  name: 'Young plant', hint: 'Three leaves now, standing tall on their stems.' },
+  { min: 38,  name: 'Growing',    hint: 'The pot is filling up with leaves.' },
+  { min: 54,  name: 'Leafy',      hint: 'Leaves overlapping, fresh and glossy.' },
+  { min: 74,  name: 'Lush',       hint: 'A full, lush crown of heart-shaped leaves.' },
+  { min: 98,  name: 'Colourful',  hint: 'Pink and red are spreading across every leaf.' },
+  { min: 126, name: 'Radiant',    hint: 'Bright, veined and glowing — a real showpiece.' },
+  { min: 160, name: 'Prized',     hint: 'The prettiest caladium on the whole windowsill.' },
+  { min: 200, name: 'Legendary',  hint: 'Golden light, every leaf at its most vivid. All your care, in colour.' },
 ] as const;
 
 export function stageIndex(points: number): number {

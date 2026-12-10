@@ -389,7 +389,7 @@ export default function Home() {
       </div>
 
 
-      {/* Our Tree — the couple's shared tree, kept above the To Do shortcut so
+      {/* Our Caladium — the couple's shared plant, kept above the To Do shortcut so
           it's the first thing you see; nudges (pink) until you've done all
           three of today's cares. */}
       {!treeLoading && (() => {
@@ -418,8 +418,8 @@ export default function Home() {
                 </>
               ) : (
                 <>
-                  <p style={{ fontSize: 15, fontWeight: 700, color: 'var(--ink)' }}>Plant a tree together 🌱</p>
-                  <p style={{ fontSize: 12, color: 'var(--ink-2)' }}>Look after it every day and watch it grow</p>
+                  <p style={{ fontSize: 15, fontWeight: 700, color: 'var(--ink)' }}>Grow a caladium together 🌱</p>
+                  <p style={{ fontSize: 12, color: 'var(--ink-2)' }}>Look after it every day and watch it turn colourful</p>
                 </>
               )}
             </div>
