@@ -121,26 +121,8 @@ export default function OurTree({ onBack }: { onBack: () => void }) {
         <p style={{ textAlign: 'center', fontSize: 13, color: 'var(--ink-2)', margin: '10px 0 14px' }}>{stageInfo.hint}</p>
         <div className="progress-bar"><div className="progress-fill" style={{ width: `${pct}%` }} /></div>
         <p style={{ fontSize: 12, color: 'var(--ink-2)', marginTop: 6, textAlign: 'center' }}>
-          {next ? `${next.min - points} more ${next.min - points === 1 ? 'care' : 'cares'} until it becomes a ${next.name.toLowerCase()}` : 'Fully grown — keep it glowing ✨'}
+          {next ? `${next.min - points} more ${next.min - points === 1 ? 'care' : 'cares'} until it grows again` : 'Fully grown — keep it glowing ✨'}
         </p>
-      </div>
-
-      {/* Every stage the caladium goes through; the ones not reached yet are
-          dimmed with the care points needed, so there's something to look
-          forward to. */}
-      <p style={{ fontSize: 12, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--ink-2)', marginBottom: 10 }}>Growth journey</p>
-      <div style={{ display: 'flex', gap: 8, overflowX: 'auto', paddingBottom: 6, marginBottom: 18 }}>
-        {TREE_STAGES.map((st, i) => {
-          const reached = i <= stage;
-          return (
-            <div key={st.name} aria-current={i === stage ? 'step' : undefined}
-              style={{ flexShrink: 0, width: 76, padding: '8px 4px 6px', borderRadius: 14, textAlign: 'center', background: i === stage ? 'var(--sakura-light)' : 'var(--white)', border: i === stage ? '2px solid var(--sakura-accent)' : '1px solid var(--border)' }}>
-              <div style={{ opacity: reached ? 1 : 0.3, filter: reached ? 'none' : 'grayscale(1)' }}><TreeArt stage={i} maxWidth={56} /></div>
-              <p style={{ fontSize: 11, fontWeight: 700, color: reached ? 'var(--ink)' : 'var(--ink-2)', marginTop: 2 }}>{st.name}</p>
-              <p style={{ fontSize: 10, color: 'var(--ink-2)' }}>{reached ? '✓' : `${st.min} pts`}</p>
-            </div>
-          );
-        })}
       </div>
 
       {/* My care buttons */}
